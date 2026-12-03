@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ذهن حاد | تدريب على الحساب الذهني</title>
+<meta name="description" content="تمارين حساب ذهني بمستويات صعوبة وأوضاع اختبار متعددة، مع أرقام قياسية وتحليل لأدائك.">
+<meta name="theme-color" content="#f2f4fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2f4fa;--surface:#fff;--raise:#e8ebf6;--ink:#12152a;--muted:#565d78;--line:#d6dbee;
+  --code:#2a40e6;--code-ink:#fff;--lamp:#a85f00;
+  --ok:#0b7d57;--err:#c0272d;--grid:rgba(18,21,42,.055);
+  --shadow:0 1px 2px rgba(18,21,42,.06),0 10px 30px -12px rgba(18,21,42,.18);
+  --f-ui:'IBM Plex Sans Arabic',system-ui,sans-serif;--f-kufi:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0b0e1d;--surface:#141836;--raise:#1b2046;--ink:#eef0fb;--muted:#a0a7c6;--line:#272d57;
+  --code:#8da0ff;--code-ink:#0b0e1d;--lamp:#f4b94f;
+  --ok:#43dc9c;--err:#ff7a85;--grid:rgba(238,240,251,.045);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px -14px rgba(0,0,0,.7);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f-ui);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:linear-gradient(#000 0,transparent 75%);mask-image:linear-gradient(#000 0,transparent 75%)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--code);outline-offset:3px;border-radius:8px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.pg{display:none;min-height:100dvh;flex-direction:column}
+.pg.on{display:flex}
+
+/* شريط علوي */
+.tb{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+.logo{font-family:var(--f-kufi);font-weight:700;font-size:1.3rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{font-style:normal;color:var(--code)}
+.tb .sp{flex:1}
+.ibtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;transition:border-color .2s,transform .15s}
+.ibtn:hover{border-color:var(--code)}.ibtn:active{transform:scale(.92)}
+.ibtn svg{grid-area:1/1;width:20px;height:20px}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+.snd-off .on-ico,.snd-on .off-ico{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 10px;border-radius:10px}
+.back:hover{color:var(--ink);background:var(--raise)}
+
+.inner{flex:1;width:min(660px,100% - 32px);margin:0 auto;padding:26px 0 56px;display:flex;flex-direction:column;gap:16px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:.98rem;font-weight:600;margin-bottom:12px}
+.card h2 small{font-weight:400;color:var(--muted);font-size:.85rem;margin-inline-start:6px}
+
+/* الواجهة */
+.hero{padding:10px 4px 6px}
+.hero h1{font-family:var(--f-kufi);font-weight:700;font-size:clamp(2rem,8vw,3rem);line-height:1.35}
+.hero h1 em{font-style:normal;color:var(--code)}
+.hero p{color:var(--muted);margin-top:8px;max-width:30em}
+.hero-stats{display:flex;gap:18px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.hero-stats b{color:var(--ink);font-family:var(--f-kufi);font-size:1.1rem;margin-inline-start:4px}
+
+/* العمليات */
+.ops{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.op{border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:0;transition:all .2s;min-height:74px}
+.op b{font:700 clamp(1.3rem,5vw,1.7rem)/1.4 var(--mono)}
+.op span{font-size:.74rem;color:var(--muted)}
+.op:hover{border-color:var(--code)}
+.op[aria-pressed=true]{border-color:var(--code);background:color-mix(in srgb,var(--code) 12%,var(--surface));color:var(--code)}
+.op[aria-pressed=true] span{color:inherit}
+
+/* تحكم مجزّأ */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:var(--raise)}
+.seg button{border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:500;color:var(--muted);transition:all .2s;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+/* الأوضاع */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{display:flex;flex-direction:column;gap:2px;text-align:start;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;transition:all .2s;min-height:104px}
+.mode svg{width:24px;height:24px;color:var(--muted);margin-bottom:4px}
+.mode b{font-size:.95rem}
+.mode span{font-size:.8rem;color:var(--muted);line-height:1.5}
+.mode:hover{border-color:var(--code)}
+.mode[aria-pressed=true]{border-color:var(--code);background:color-mix(in srgb,var(--code) 10%,var(--surface))}
+.mode[aria-pressed=true] svg{color:var(--code)}
+
+.params{display:flex;flex-wrap:wrap;gap:12px}
+.pb{flex:1;min-width:130px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--muted);font-weight:500}
+.pb input{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:600 1.15rem var(--mono);outline:none;width:100%;transition:border-color .2s}
+.pb input:focus{border-color:var(--code)}
+
+.sbtn{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--code);color:var(--code-ink);font-family:var(--f-kufi);font-size:1.25rem;font-weight:700;transition:transform .15s,filter .2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.sbtn:hover{filter:brightness(1.08)}.sbtn:active{transform:scale(.98)}
+.secbtn{width:100%;min-height:58px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:600;font-size:1.05rem;transition:border-color .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.secbtn:hover{border-color:var(--code)}
+.record{text-align:center;color:var(--muted);font-size:.9rem;min-height:1.6em}
+.record b{color:var(--lamp);font-family:var(--f-kufi);font-size:1.05rem}
+
+/* ═══ الاختبار ═══ */
+.stat{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.stat b{font:700 1.2rem/1.2 var(--mono);color:var(--code)}
+.stat span{font-size:.7rem;color:var(--muted)}
+.danger b{color:var(--err);animation:blink .7s infinite}
+@keyframes blink{50%{opacity:.35}}
+.pbar{height:5px;background:var(--line)}
+.pfill{height:100%;width:0;background:linear-gradient(90deg,var(--code),var(--lamp));transition:width .35s}
+.qbody{flex:1;width:min(660px,100% - 32px);margin:0 auto;padding:22px 0 32px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px 20px 26px;text-align:center;box-shadow:var(--shadow);position:relative}
+.qlbl{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.qeq{direction:ltr;font:700 clamp(2.1rem,10vw,3.8rem)/1.3 var(--mono);letter-spacing:-.02em}
+.qeq sup{font-size:.55em;vertical-align:.7em}
+.qeq.pop{animation:pop .24s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}65%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.streak{position:absolute;top:12px;inset-inline-start:14px;font-size:.85rem;font-weight:600;color:var(--lamp);opacity:0;transition:opacity .2s}
+.streak.show{opacity:1}
+.fb{min-height:1.7em;margin-top:6px;font-weight:600;font-size:.95rem}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--err)}
+
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ch{position:relative;min-height:70px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);font:700 clamp(1.15rem,5vw,1.55rem) var(--mono);transition:all .18s}
+.ch i{position:absolute;top:5px;inset-inline-start:8px;font:500 .68rem var(--mono);color:var(--muted);font-style:normal;display:none}
+@media (hover:hover){.ch i{display:block}.ch:hover:not(:disabled){border-color:var(--code);transform:translateY(-3px);box-shadow:var(--shadow)}}
+.ch:disabled{cursor:default}
+.ch.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);transform:scale(1.04)}
+.ch.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 14%,var(--surface));color:var(--err);animation:shake .3s}
+@keyframes shake{25%{translate:-7px 0}75%{translate:7px 0}}
+
+.typed{display:flex;gap:10px}
+.typed[hidden],.choices[hidden]{display:none}
+.typed input{flex:1;min-width:0;height:64px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);text-align:center;font:700 1.9rem var(--mono);outline:none;transition:border-color .2s}
+.typed input:focus{border-color:var(--code)}
+.typed input.correct{border-color:var(--ok);color:var(--ok)}
+.typed input.wrong{border-color:var(--err);color:var(--err);animation:shake .3s}
+.typed .sbtn{width:auto;padding:0 26px;min-height:64px;font-size:1.1rem}
+
+/* نافذة الإيقاف */
+.ov{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}
+.ov[hidden]{display:none}
+.ov .card{width:min(360px,100%);text-align:center;display:grid;gap:12px;box-shadow:var(--shadow);padding:26px}
+.ov h2{font-family:var(--f-kufi);font-size:1.5rem;margin:0}
+.ov p{color:var(--muted);font-size:.92rem}
+
+/* ═══ النتائج ═══ */
+.rhero{text-align:center;display:grid;justify-items:center;gap:4px;padding:26px 20px}
+.ring{position:relative;width:148px;height:148px;margin-bottom:8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .bg{stroke:var(--raise)}
+.ring .fg{stroke:var(--code);stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 2.3rem var(--f-kufi)}
+.rhero h2{font-family:var(--f-kufi);font-size:clamp(1.5rem,6vw,2rem);line-height:1.4}
+.rhero p{color:var(--muted)}
+.newrec{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 14px;border-radius:99px;background:color-mix(in srgb,var(--lamp) 16%,transparent);color:var(--lamp);font-weight:600;font-size:.9rem}
+.newrec[hidden]{display:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{padding:14px 6px;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.kpi b{display:block;font:700 1.35rem/1.3 var(--mono)}
+.kpi span{font-size:.78rem;color:var(--muted)}
+.kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--err)}.kpi.pt b{color:var(--lamp)}
+.oprow{display:grid;grid-template-columns:38px 1fr 96px;align-items:center;gap:12px;margin-bottom:10px}
+.oprow:last-child{margin-bottom:0}
+.oprow b{font:700 1.25rem var(--mono);text-align:center}
+.oprow .t{height:9px;border-radius:9px;background:var(--raise);overflow:hidden}
+.oprow .t i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.oprow small{font:500 .82rem var(--mono);color:var(--muted);text-align:end;direction:ltr}
+.mrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:8px}
+.meq{direction:ltr;font:700 1.05rem var(--mono);flex:1;min-width:110px;text-align:end}
+.meq sup{font-size:.7em}
+.chp{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+.chp span{font:700 .85rem var(--mono);padding:2px 11px;border-radius:99px}
+.chp .u{background:color-mix(in srgb,var(--err) 15%,transparent);color:var(--err)}
+.chp .c{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.nom{text-align:center;color:var(--muted);padding:12px 0}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act .full{grid-column:1/-1}
+
+.toast{position:fixed;inset-inline:0;bottom:26px;display:flex;justify-content:center;z-index:80;pointer-events:none}
+.toast span{background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-weight:500;font-size:.92rem;opacity:0;translate:0 14px;transition:opacity .25s,translate .25s}
+.toast.show span{opacity:1;translate:0 0}
+
+@media (max-width:420px){.stat{min-width:54px;padding:5px 8px}.tb{gap:6px;padding:10px 12px}.choices{gap:8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ══════ الرئيسية ══════ -->
+<div id="pg-home" class="pg on">
+  <div class="tb">
+    <a class="logo" href="index.html" aria-label="ذهن حاد، العودة للمختبر الرقمي">ذهن <i>حاد</i></a>
+    <a class="back" href="index.html">
+      <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>المختبر
+    </a>
+    <span class="sp"></span>
+    <button class="ibtn snd-on" id="sndBtn" aria-label="تشغيل أو إيقاف الصوت">
+      <svg class="i on-ico" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      <svg class="i off-ico" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+    <button class="ibtn th" aria-label="تبديل الوضع الليلي">
+      <svg class="i sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="i moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+
+  <div class="inner">
+    <div class="hero">
+      <h1>اختبر <em>سرعة</em> حسابك الذهني</h1>
+      <p>اختر العمليات والمستوى والوضع، ثم ابدأ. ستعرف في النهاية أين أخطأت وأي عملية تحتاج تدريباً.</p>
+      <div class="hero-stats" id="lifetime"></div>
+    </div>
+
+    <div class="card">
+      <h2>العمليات <small>اختر واحدة أو أكثر</small></h2>
+      <div class="ops" id="ops"></div>
+    </div>
+
+    <div class="card">
+      <h2>المستوى</h2>
+      <div class="seg" id="diffSeg" role="group" aria-label="المستوى"></div>
+      <p class="hint" id="diffHint"></p>
+    </div>
+
+    <div class="card">
+      <h2>وضع الاختبار</h2>
+      <div class="modes" id="modes"></div>
+    </div>
+
+    <div class="card">
+      <h2>طريقة الإجابة</h2>
+      <div class="seg" id="inputSeg" role="group" aria-label="طريقة الإجابة"></div>
+      <p class="hint" id="inputHint"></p>
+    </div>
+
+    <div class="card">
+      <h2>الإعدادات</h2>
+      <div class="params" id="params"></div>
+    </div>
+
+    <p class="record" id="record"></p>
+    <button class="sbtn" id="startBtn">
+      ابدأ الاختبار
+      <svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════ الاختبار ══════ -->
+<div id="pg-quiz" class="pg">
+  <div class="tb">
+    <div class="stat" id="timerStat"><b id="timerVal">0:00</b><span id="timerLbl">الوقت</span></div>
+    <div class="stat"><b id="qNumVal">1</b><span>السؤال</span></div>
+    <div class="stat"><b id="qScoreVal">0</b><span>صحيح</span></div>
+    <span class="sp"></span>
+    <button class="ibtn" id="pauseBtn" aria-label="إيقاف مؤقت">
+      <svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>
+    </button>
+    <button class="ibtn" id="quitBtn" aria-label="إنهاء الاختبار">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="pbar" id="pbar"><div class="pfill" id="pfill"></div></div>
+
+  <div class="qbody">
+    <div class="qcard">
+      <span class="streak" id="streak"></span>
+      <div class="qlbl" id="qLbl">السؤال 1</div>
+      <div class="qeq" id="qEq">?</div>
+      <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <form class="typed" id="typed" autocomplete="off" hidden>
+      <label class="sr" for="ans">اكتب الإجابة</label>
+      <input id="ans" inputmode="numeric" enterkeyhint="done" placeholder="؟">
+      <button class="sbtn" type="submit">تأكيد</button>
+    </form>
+  </div>
+
+  <div class="ov" id="pauseOv" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="pt">
+      <h2 id="pt">متوقف مؤقتاً</h2>
+      <p>الوقت متجمّد. خذ نفساً ثم أكمل.</p>
+      <button class="sbtn" id="resumeBtn">متابعة</button>
+      <button class="secbtn" id="quit2">إنهاء الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ النتائج ══════ -->
+<div id="pg-results" class="pg">
+  <div class="tb">
+    <a class="logo" href="index.html">ذهن <i>حاد</i></a>
+    <span class="sp"></span>
+    <button class="ibtn th" aria-label="تبديل الوضع الليلي">
+      <svg class="i sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="i moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+  <div class="inner">
+    <div class="card rhero">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+        <b id="ringPct">0%</b>
+      </div>
+      <h2 id="rTitle">أحسنت!</h2>
+      <p id="rSub"></p>
+      <span class="newrec" id="newRec" hidden>
+        <svg class="i" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5A3 3 0 0 1 16 10M12 13v4M8.5 20h7"/></svg>
+        رقم قياسي جديد
+      </span>
+    </div>
+
+    <div class="grid3" id="kpis"></div>
+
+    <div class="card">
+      <h2>الأداء حسب العملية</h2>
+      <div id="opStats"></div>
+    </div>
+
+    <div class="card">
+      <h2>الأسئلة الخاطئة</h2>
+      <div id="mList"></div>
+    </div>
+
+    <div class="act">
+      <button class="sbtn full" id="retryBtn">أعد الاختبار</button>
+      <button class="secbtn" id="homeBtn">تغيير الإعدادات</button>
+      <button class="secbtn" id="shareBtn">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>
+        شارك نتيجتك
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"><span id="toastMsg"></span></div>
+
+<script>
+/* ═════ أدوات ═════ */
+const $ = id => document.getElementById(id);
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pickOne = a => a[rand(0, a.length - 1)];
+const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rand(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const toEnDigits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g, '');
+
+let toastT;
+function toast(m) { $('toastMsg').textContent = m; $('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('show'), 2200); }
+
+function go(name) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  $('pg-' + name).classList.add('on');
+  scrollTo(0, 0);
+}
+
+/* ═════ الثيم ═════ */
+document.querySelectorAll('.th').forEach(b => b.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  document.querySelector('meta[name=theme-color]').content = next === 'dark' ? '#0b0e1d' : '#f2f4fa';
+  try { localStorage.setItem('theme', next); } catch {}
+}));
+
+/* ═════ الإعدادات ═════ */
+const OPS = {
+  add: { sym: '+', name: 'جمع' }, sub: { sym: '−', name: 'طرح' }, mul: { sym: '×', name: 'ضرب' },
+  div: { sym: '÷', name: 'قسمة' }, pow: { sym: 'xⁿ', name: 'أُس' }
+};
+const MODES = {
+  'timed-count': { name: 'عدّاد + أسئلة', desc: 'عدد محدد من الأسئلة والوقت يُقاس تصاعدياً', icon: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>' },
+  'count-only':  { name: 'أسئلة فقط', desc: 'عدد محدد من الأسئلة بلا ضغط وقت', icon: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>' },
+  'race':        { name: 'سباق', desc: 'وقت وأسئلة، وينتهي الاختبار بأيهما أولاً', icon: '<path d="M5 21V4M5 5h13l-2.5 4 2.5 4H5"/>' },
+  'countdown':   { name: 'تنازلي مفتوح', desc: 'عدّاد تنازلي بلا حد للأسئلة', icon: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>' }
+};
+const DIFFS = {
+  easy:   { name: 'سهل',   hint: 'أرقام حتى 100 تقريباً، مناسب للإحماء.' },
+  medium: { name: 'متوسط', hint: 'أرقام حتى 1000 وجدول ضرب حتى 200.' },
+  hard:   { name: 'صعب',   hint: 'أرقام حتى 10000 وضرب عددين من خانتين.' }
+};
+const LEVEL = {
+  easy:   { add: 100,   mul: 100, divB: [2, 10], divMax: 100, pow: 64 },
+  medium: { add: 1000,  mul: 200, divB: [2, 20], divMax: 200, pow: 100 },
+  hard:   { add: 10000, mulA: [12, 60], mulB: [6, 30], divB: [3, 30], divQ: [5, 60], pow: 2000 }
+};
+const INPUTS = {
+  choice: { name: 'اختيار من 6', hint: 'اضغط الإجابة الصحيحة، أو استخدم الأزرار 1 إلى 6 في لوحة المفاتيح.' },
+  typed:  { name: 'كتابة الإجابة', hint: 'اكتب الناتج بنفسك. أصعب وأدق لقياس مهارتك الحقيقية.' }
+};
+
+const P = store.get('prefs', {});
+const S = {
+  ops: new Set((P.ops && P.ops.length ? P.ops : Object.keys(OPS)).filter(o => OPS[o])),
+  mode: MODES[P.mode] ? P.mode : 'timed-count',
+  diff: DIFFS[P.diff] ? P.diff : 'medium',
+  input: INPUTS[P.input] ? P.input : 'choice',
+  numQ: P.numQ || 10, timeSecs: P.timeSecs || 60, sound: P.sound !== false,
+  /* حالة الجلسة */
+  active: false, paused: false, done: 0, score: 0, streak: 0, bestStreak: 0, points: 0,
+  mistakes: [], opStats: {}, times: [], cur: null, locked: false, qStart: 0, qPause: 0,
+  tStart: 0, pausedMs: 0, pauseAt: 0, clock: null, nextT: null, finalMs: 0, lastSec: -1
+};
+if (!S.ops.size) Object.keys(OPS).forEach(o => S.ops.add(o));
+const savePrefs = () => store.set('prefs', { ops: [...S.ops], mode: S.mode, diff: S.diff, input: S.input, numQ: S.numQ, timeSecs: S.timeSecs, sound: S.sound });
+
+/* ═════ الصوت ═════ */
+let ac;
+function beep(f, d, type = 'sine', vol = .12, delay = 0) {
+  if (!S.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d);
+  } catch {}
+}
+const sfx = {
+  ok() { beep(660, .1); beep(990, .16, 'sine', .12, .08); },
+  bad() { beep(170, .3, 'sawtooth', .08); if (navigator.vibrate) navigator.vibrate(60); },
+  tick() { beep(1200, .05, 'square', .04); },
+  end() { [523, 659, 784, 1047].forEach((f, i) => beep(f, .2, 'triangle', .1, i * .1)); }
+};
+function paintSound() { $('sndBtn').className = 'ibtn ' + (S.sound ? 'snd-on' : 'snd-off'); }
+$('sndBtn').addEventListener('click', () => { S.sound = !S.sound; paintSound(); savePrefs(); if (S.sound) sfx.ok(); });
+paintSound();
+
+/* ═════ بناء واجهة الإعدادات ═════ */
+function renderOps() {
+  $('ops').innerHTML = Object.entries(OPS).map(([k, o]) =>
+    `<button class="op" type="button" data-op="${k}" aria-pressed="${S.ops.has(k)}"><b>${o.sym}</b><span>${o.name}</span></button>`).join('');
+}
+$('ops').addEventListener('click', e => {
+  const b = e.target.closest('[data-op]'); if (!b) return;
+  const k = b.dataset.op;
+  if (S.ops.has(k)) { if (S.ops.size === 1) { toast('اختر عملية واحدة على الأقل'); return; } S.ops.delete(k); } else S.ops.add(k);
+  b.setAttribute('aria-pressed', S.ops.has(k)); savePrefs();
+});
+
+function renderSeg(el, defs, key, after) {
+  el.innerHTML = Object.entries(defs).map(([k, d]) => `<button type="button" data-k="${k}" aria-pressed="${S[key] === k}">${d.name}</button>`).join('');
+  el.onclick = e => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    S[key] = b.dataset.k; renderSeg(el, defs, key, after); after(); savePrefs();
+  };
+}
+function renderModes() {
+  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) =>
+    `<button class="mode" type="button" data-m="${k}" aria-pressed="${S.mode === k}"><svg class="i" viewBox="0 0 24 24">${m.icon}</svg><b>${m.name}</b><span>${m.desc}</span></button>`).join('');
+}
+$('modes').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  S.mode = b.dataset.m; renderModes(); renderParams(); updateRecord(); savePrefs();
+});
+
+function mkInput(label, key, min, max) {
+  const d = document.createElement('label'); d.className = 'pb'; d.textContent = label;
+  const i = document.createElement('input');
+  i.type = 'number'; i.inputMode = 'numeric'; i.min = min; i.max = max; i.value = S[key];
+  i.addEventListener('input', () => { const v = parseInt(i.value); if (!isNaN(v)) { S[key] = Math.min(max, Math.max(min, v)); updateRecord(); } });
+  i.addEventListener('change', () => { S[key] = Math.min(max, Math.max(min, parseInt(i.value) || min)); i.value = S[key]; savePrefs(); updateRecord(); });
+  d.appendChild(i); return d;
+}
+function renderParams() {
+  const w = $('params'); w.innerHTML = '';
+  const needQ = S.mode !== 'countdown', needT = S.mode === 'race' || S.mode === 'countdown';
+  if (needQ) w.appendChild(mkInput('عدد الأسئلة (5 إلى 100)', 'numQ', 5, 100));
+  if (needT) w.appendChild(mkInput('الوقت بالثواني (10 إلى 600)', 'timeSecs', 10, 600));
+}
+
+/* الأرقام القياسية */
+const recKey = () => `${S.mode}|${S.diff}|${S.input}|` + (S.mode === 'countdown' ? 't' + S.timeSecs : S.mode === 'race' ? `q${S.numQ}t${S.timeSecs}` : 'q' + S.numQ);
+function updateRecord() {
+  const r = store.get('records', {})[recKey()];
+  $('record').innerHTML = r ? `رقمك القياسي في هذا الإعداد: <b>${r} نقطة</b>` : 'لا يوجد رقم قياسي بعد في هذا الإعداد. كن الأول!';
+}
+function updateLifetime() {
+  const L = store.get('life', { q: 0, c: 0, runs: 0 });
+  $('lifetime').innerHTML = L.runs
+    ? `<span>اختبارات<b>${L.runs}</b></span><span>أسئلة<b>${L.q}</b></span><span>دقتك العامة<b>${Math.round(L.c / L.q * 100)}%</b></span>` : '';
+}
+
+renderOps();
+renderSeg($('diffSeg'), DIFFS, 'diff', () => { $('diffHint').textContent = DIFFS[S.diff].hint; updateRecord(); });
+renderSeg($('inputSeg'), INPUTS, 'input', () => { $('inputHint').textContent = INPUTS[S.input].hint; updateRecord(); });
+$('diffHint').textContent = DIFFS[S.diff].hint; $('inputHint').textContent = INPUTS[S.input].hint;
+renderModes(); renderParams(); updateRecord(); updateLifetime();
+
+/* ═════ توليد الأسئلة ═════ */
+function genQ() {
+  const op = pickOne([...S.ops]), L = LEVEL[S.diff];
+  let a, b, answer, html, text;
+  if (op === 'add') {
+    answer = rand(2, L.add); a = rand(1, answer - 1); b = answer - a;
+    html = text = `${a} + ${b}`;
+  } else if (op === 'sub') {
+    a = rand(2, L.add); b = rand(1, a - 1); answer = a - b;
+    html = text = `${a} − ${b}`;
+  } else if (op === 'mul') {
+    if (L.mulA) { a = rand(...L.mulA); b = rand(...L.mulB); answer = a * b; }
+    else {
+      let facs = [];
+      while (!facs.length) {
+        answer = rand(4, L.mul); facs = [];
+        for (let i = 2; i <= Math.sqrt(answer); i++) if (answer % i === 0) { facs.push([i, answer / i]); if (i !== answer / i) facs.push([answer / i, i]); }
+      }
+      [a, b] = pickOne(facs);
+    }
+    html = text = `${a} × ${b}`;
+  } else if (op === 'div') {
+    b = rand(...L.divB);
+    const q = L.divQ ? rand(...L.divQ) : rand(2, Math.max(2, Math.floor(L.divMax / b)));
+    answer = q; a = q * b;
+    html = text = `${a} ÷ ${b}`;
+  } else {
+    const pairs = [];
+    for (let base = 2; base <= 15; base++) for (let exp = 2; exp <= 10; exp++) { const r = Math.pow(base, exp); if (r >= 4 && r <= L.pow) pairs.push([base, exp, r]); }
+    const [base, exp, r] = pickOne(pairs);
+    answer = r; html = `${base}<sup>${exp}</sup>`; text = `${base}^${exp}`;
+  }
+  return { op, html, text, answer };
+}
+
+function genChoices(ans) {
+  const set = new Set([ans]);
+  const spread = Math.max(4, Math.ceil(ans * .3));
+  const near = shuffle([1, -1, 2, -2, 10, -10, spread, -spread, 5, -5, 3, -3]);
+  for (const d of near) { if (set.size >= 6) break; const v = ans + d; if (v > 0) set.add(v); }
+  let w = spread;
+  while (set.size < 6) { const v = ans + rand(-w, w); if (v > 0) set.add(v); w++; }
+  return shuffle([...set]);
+}
+
+/* ═════ مجرى الاختبار ═════ */
+$('startBtn').addEventListener('click', startQuiz);
+$('retryBtn').addEventListener('click', startQuiz);
+$('homeBtn').addEventListener('click', () => { go('home'); updateRecord(); updateLifetime(); });
+$('quitBtn').addEventListener('click', () => finish());
+$('quit2').addEventListener('click', () => finish());
+$('pauseBtn').addEventListener('click', pause);
+$('resumeBtn').addEventListener('click', resume);
+
+const elapsedMs = () => (S.paused ? S.pauseAt : performance.now()) - S.tStart - S.pausedMs;
+
+function startQuiz() {
+  clearInterval(S.clock); clearTimeout(S.nextT);
+  Object.assign(S, { active: true, paused: false, done: 0, score: 0, streak: 0, bestStreak: 0, points: 0,
+    mistakes: [], opStats: {}, times: [], locked: false, pausedMs: 0, lastSec: -1, finalMs: 0 });
+  S.tStart = performance.now();
+  $('pauseOv').hidden = true;
+
+  const ts = $('timerStat'); ts.classList.remove('danger');
+  const down = S.mode === 'race' || S.mode === 'countdown';
+  ts.style.display = S.mode === 'count-only' ? 'none' : '';
+  $('timerLbl').textContent = down ? 'متبقي' : 'الوقت';
+  $('timerVal').textContent = down ? fmt(S.timeSecs) : '0:00';
+  $('pauseBtn').style.display = S.mode === 'count-only' ? 'none' : '';
+  $('pbar').style.display = S.mode === 'countdown' ? 'none' : '';
+  $('pfill').style.width = '0%';
+  $('choices').hidden = S.input !== 'choice';
+  $('typed').hidden = S.input !== 'typed';
+
+  S.clock = setInterval(tickClock, 200);
+  go('quiz');
+  nextQ();
+}
+
+function tickClock() {
+  if (!S.active || S.paused) return;
+  const el = elapsedMs() / 1000;
+  if (S.mode === 'timed-count') $('timerVal').textContent = fmt(el);
+  else if (S.mode === 'race' || S.mode === 'countdown') {
+    const rem = S.timeSecs - el;
+    $('timerVal').textContent = fmt(Math.ceil(rem));
+    $('timerStat').classList.toggle('danger', rem <= 10);
+    const sec = Math.ceil(rem);
+    if (rem <= 5 && sec !== S.lastSec && rem > 0) { S.lastSec = sec; sfx.tick(); }
+    if (rem <= 0) finish();
+  }
+}
+
+function nextQ() {
+  if (!S.active) return;
+  if (S.mode !== 'countdown' && S.done >= S.numQ) return finish();
+  S.locked = false; S.qPause = 0;
+  const q = genQ(); S.cur = q;
+
+  const eq = $('qEq'); eq.innerHTML = q.html + ' = ?';
+  eq.classList.remove('pop'); void eq.offsetWidth; eq.classList.add('pop');
+  $('qLbl').textContent = 'السؤال ' + (S.done + 1);
+  $('qNumVal').textContent = S.done + 1;
+  $('qScoreVal').textContent = S.score;
+  $('fb').textContent = ''; $('fb').className = 'fb';
+  if (S.mode !== 'countdown') $('pfill').style.width = (S.done / S.numQ * 100) + '%';
+
+  if (S.input === 'choice') {
+    const grid = $('choices'); grid.innerHTML = '';
+    genChoices(q.answer).forEach((v, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ch'; b.innerHTML = `<i>${i + 1}</i>${v}`; b.dataset.v = v;
+      b.addEventListener('click', () => answer(v, b));
+      grid.appendChild(b);
+    });
+  } else {
+    const inp = $('ans'); inp.value = ''; inp.className = ''; inp.readOnly = false;
+    inp.focus({ preventScroll: true });
+  }
+  S.qStart = performance.now();
+}
+
+function answer(val, el) {
+  if (!S.active || S.paused || S.locked) return;
+  S.locked = true;
+  const q = S.cur, dt = (performance.now() - S.qStart - S.qPause) / 1000;
+  const ok = val === q.answer;
+  S.done++; S.times.push(dt);
+  const st = S.opStats[q.op] || (S.opStats[q.op] = { t: 0, c: 0 });
+  st.t++;
+
+  if (S.input === 'choice') document.querySelectorAll('.ch').forEach(b => b.disabled = true);
+  else $('ans').readOnly = true;
+
+  const fb = $('fb');
+  if (ok) {
+    S.score++; st.c++; S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak);
+    S.points += 10 + Math.min(S.streak - 1, 10) * 2 + (dt < 3 ? 5 : 0);
+    el.classList.add('correct'); fb.textContent = 'صحيح'; fb.className = 'fb ok'; sfx.ok();
+  } else {
+    S.streak = 0;
+    S.mistakes.push({ html: q.html, user: val, right: q.answer });
+    el.classList.add('wrong'); fb.textContent = 'خطأ'; fb.className = 'fb bad'; sfx.bad();
+    /* لا نكشف الإجابة الصحيحة أثناء الاختبار، تظهر في النتائج */
+  }
+  const sk = $('streak');
+  sk.textContent = S.streak >= 2 ? `سلسلة ×${S.streak}` : '';
+  sk.classList.toggle('show', S.streak >= 2);
+  $('qScoreVal').textContent = S.score;
+  if (S.mode !== 'countdown') $('pfill').style.width = (S.done / S.numQ * 100) + '%';
+  S.nextT = setTimeout(nextQ, ok ? 550 : 800);
+}
+
+$('typed').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('ans'), v = toEnDigits(inp.value);
+  if (v === '' || !S.active || S.locked || S.paused) return;
+  answer(parseInt(v, 10), inp);
+});
+$('ans').addEventListener('input', e => { e.target.value = toEnDigits(e.target.value); });
+
+document.addEventListener('keydown', e => {
+  if (!$('pg-quiz').classList.contains('on') || !S.active) return;
+  if (e.key === 'Escape') { S.paused ? resume() : pause(); return; }
+  if (S.input === 'choice' && /^[1-6]$/.test(e.key) && !S.paused) {
+    const b = $('choices').children[+e.key - 1]; if (b && !b.disabled) b.click();
+  }
+});
+
+function pause() {
+  if (!S.active || S.paused || S.mode === 'count-only') return;
+  S.paused = true; S.pauseAt = performance.now(); $('pauseOv').hidden = false; $('resumeBtn').focus();
+}
+function resume() {
+  if (!S.paused) return;
+  const d = performance.now() - S.pauseAt;
+  S.pausedMs += d; S.qPause += d; S.paused = false; $('pauseOv').hidden = true;
+  if (S.input === 'typed' && !S.locked) $('ans').focus({ preventScroll: true });
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && $('pg-quiz').classList.contains('on')) pause(); });
+
+/* ═════ النتائج ═════ */
+function finish() {
+  if (!S.active) return;
+  if (S.paused) resume();
+  S.finalMs = elapsedMs();
+  S.active = false; clearInterval(S.clock); clearTimeout(S.nextT);
+  $('pauseOv').hidden = true;
+  showResults();
+}
+
+function showResults() {
+  const total = S.done, pct = total ? Math.round(S.score / total * 100) : 0;
+  const secs = (S.mode === 'race' || S.mode === 'countdown') ? Math.min(S.finalMs / 1000, S.timeSecs) : S.finalMs / 1000;
+  const avg = total ? S.times.reduce((a, b) => a + b, 0) / total : 0;
+  const [title] = !total ? ['لم تُجب عن أي سؤال'] : pct === 100 ? ['مثالي تماماً!'] : pct >= 85 ? ['أداء رائع!'] : pct >= 60 ? ['جيد جداً!'] : pct >= 40 ? ['استمر في التدريب'] : ['الممارسة تصنع الفارق'];
+
+  $('rTitle').textContent = title;
+  $('rSub').textContent = `أجبت عن ${total} سؤال بمستوى ${DIFFS[S.diff].name}`;
+  $('ringPct').textContent = pct + '%';
+  const fg = $('ringFg'); fg.style.strokeDashoffset = 326.7;
+  requestAnimationFrame(() => requestAnimationFrame(() => fg.style.strokeDashoffset = 326.7 * (1 - pct / 100)));
+
+  $('kpis').innerHTML = `
+    <div class="kpi ok"><b>${S.score}/${total}</b><span>صحيح</span></div>
+    <div class="kpi bad"><b>${total - S.score}</b><span>خطأ</span></div>
+    <div class="kpi"><b>${fmt(secs)}</b><span>الوقت</span></div>
+    <div class="kpi"><b>${avg.toFixed(1)}</b><span>ثانية لكل سؤال</span></div>
+    <div class="kpi"><b>${S.bestStreak}</b><span>أطول سلسلة</span></div>
+    <div class="kpi pt"><b>${S.points}</b><span>النقاط</span></div>`;
+
+  const rows = Object.entries(S.opStats);
+  $('opStats').innerHTML = rows.length ? rows.map(([k, s]) => {
+    const p = Math.round(s.c / s.t * 100);
+    return `<div class="oprow"><b>${OPS[k].sym}</b><div class="t" role="img" aria-label="${OPS[k].name} ${p}%"><i style="width:${p}%;${p < 50 ? 'background:var(--err)' : p < 80 ? 'background:var(--lamp)' : ''}"></i></div><small>${p}% · ${s.c}/${s.t}</small></div>`;
+  }).join('') : '<div class="nom">لا بيانات بعد.</div>';
+
+  const list = $('mList');
+  list.innerHTML = !S.mistakes.length
+    ? `<div class="nom">${total ? 'لا أخطاء. أداء مثالي!' : 'لا أخطاء لأنك لم تبدأ بعد.'}</div>`
+    : S.mistakes.map(m => `<div class="mrow"><div class="meq">${m.html} = ?</div><div class="chp">إجابتك<span class="u">${m.user}</span>الصواب<span class="c">${m.right}</span></div></div>`).join('');
+
+  /* السجلات */
+  const recs = store.get('records', {}), k = recKey(), prev = recs[k] || 0;
+  const isNew = total >= 3 && S.points > prev;
+  if (isNew) { recs[k] = S.points; store.set('records', recs); }
+  $('newRec').hidden = !(isNew && prev > 0);
+  const L = store.get('life', { q: 0, c: 0, runs: 0 });
+  if (total) store.set('life', { q: L.q + total, c: L.c + S.score, runs: L.runs + 1 });
+
+  S.shareText = `ذهن حاد: أجبت عن ${S.score} من ${total} (${pct}%) بمستوى ${DIFFS[S.diff].name} وجمعت ${S.points} نقطة. هل تتحدّاني؟`;
+  sfx.end();
+  go('results');
+}
+
+$('shareBtn').addEventListener('click', async () => {
+  const url = location.href.split('#')[0], text = S.shareText || 'ذهن حاد';
+  if (navigator.share) { try { await navigator.share({ title: 'ذهن حاد', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('تم نسخ النتيجة'); } catch { toast('تعذّر النسخ'); }
+});
+</script>
+</body>
+</html>
